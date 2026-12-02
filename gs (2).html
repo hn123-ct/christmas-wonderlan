@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Wonderland</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #071d19;
+    color: white;
+    overflow-x: hidden;
+}
+
+header {
+    background: #a6192e;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    font-size: 35px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 15px gold;
+}
+
+nav {
+    background: #0c4935;
+    padding: 18px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: gold;
+}
+
+/* BANNER */
+.banner {
+    min-height: 620px;
+    background: radial-gradient(circle, #245b43, #071d19);
+    text-align: center;
+    padding: 60px 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+.banner h2 {
+    font-size: 45px;
+    color: #ffe49c;
+    margin-top: 20px;
+    text-shadow: 0 0 20px gold;
+}
+
+.banner p {
+    margin-top: 15px;
+    font-size: 19px;
+}
+
+/* CÂY THÔNG LUNG LINH */
+.tree-box {
+    position: relative;
+    width: 250px;
+    height: 300px;
+    margin: 20px auto;
+    animation: treeMove 3s ease-in-out infinite;
+}
+
+.tree {
+    font-size: 210px;
+    position: absolute;
+    top: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 0 15px #8cffb5);
+}
+
+.star {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 55px;
+    color: gold;
+    animation: starGlow 1s infinite alternate;
+    z-index: 2;
+}
+
+@keyframes starGlow {
+    from {
+        filter: drop-shadow(0 0 5px gold);
+        transform: translateX(-50%) scale(0.9) rotate(-10deg);
+    }
+    to {
+        filter: drop-shadow(0 0 25px white);
+        transform: translateX(-50%) scale(1.2) rotate(10deg);
+    }
+}
+
+@keyframes treeMove {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* ĐÈN TRANG TRÍ */
+.light {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    z-index: 3;
+    animation: lightBlink 1s infinite alternate;
+}
+
+.light:nth-child(odd) {
+    animation-delay: 0.5s;
+}
+
+@keyframes lightBlink {
+    from {
+        opacity: 0.3;
+        box-shadow: 0 0 3px white;
+    }
+    to {
+        opacity: 1;
+        box-shadow: 0 0 18px 5px currentColor;
+    }
+}
+
+/* TUYẾT RƠI */
+.snow {
+    position: fixed;
+    top: -10px;
+    color: white;
+    z-index: 20;
+    pointer-events: none;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+/* NÚT */
+button {
+    background: #c5263e;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: gold;
+    color: #123d2d;
+    transform: scale(1.08);
+}
+
+/* GIỚI THIỆU */
+.container {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.container h2 {
+    color: #ffdb79;
+    font-size: 30px;
+    margin-bottom: 35px;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.card {
+    background: #124632;
+    width: 260px;
+    padding: 30px 20px;
+    border-radius: 18px;
+    border: 1px solid #d5b45b;
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 0 25px #d5b45b;
+}
+
+.icon {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    color: #ffdf91;
+    margin-bottom: 15px;
+}
+
+.card p {
+    line-height: 1.6;
+    color: #eee;
+}
+
+/* HỘP QUÀ */
+.gift-section {
+    text-align: center;
+    padding: 50px 20px;
+    background: #a6192e;
+}
+
+.gift-section h2 {
+    margin-bottom: 20px;
+    color: #ffe49c;
+}
+
+.gift {
+    font-size: 100px;
+    cursor: pointer;
+    display: inline-block;
+    transition: 0.5s;
+}
+
+.gift:hover {
+    transform: rotate(-15deg) scale(1.2);
+}
+
+#message {
+    display: none;
+    margin: 25px auto;
+}
+
+.letter {
+    background: #fff8e7;
+    color: #a6192e;
+    max-width: 420px;
+    margin: 25px auto;
+    padding: 30px;
+    border-radius: 15px;
+    border: 3px dashed #d5a94d;
+    box-shadow: 0 0 25px gold;
+    animation: appear 0.8s ease;
+}
+
+.letter h2 {
+    color: #b51f2a;
+    margin-bottom: 20px;
+}
+
+.letter p {
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* GÓC VIẾT LỜI CHÚC */
+.write-wish {
+    padding: 65px 20px;
+    text-align: center;
+    background: #102f26;
+}
+
+.write-wish h2 {
+    color: #ffdf91;
+    margin-bottom: 15px;
+    font-size: 30px;
+}
+
+.write-wish p {
+    margin-bottom: 25px;
+}
+
+.wish-form {
+    max-width: 550px;
+    margin: auto;
+}
+
+.wish-form input,
+.wish-form textarea {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    border: 2px solid #d5b45b;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+    font-family: Arial;
+}
+
+.wish-form textarea {
+    height: 130px;
+    resize: vertical;
+}
+
+.wish-form input:focus,
+.wish-form textarea:focus {
+    box-shadow: 0 0 12px gold;
+}
+
+.wish-form button {
+    background: #c5263e;
+}
+
+/* THIỆP LỜI CHÚC */
+.wish-card {
+    background: #fff8e7;
+    color: #a6192e;
+    max-width: 450px;
+    margin: 25px auto;
+    padding: 25px;
+    border-radius: 15px;
+    border: 2px dashed #d5a94d;
+    box-shadow: 0 0 15px gold;
+    animation: appear 0.7s ease;
+    overflow-wrap: anywhere;
+}
+
+.wish-card h3 {
+    color: #b51f2a;
+    margin-bottom: 12px;
+}
+
+.wish-card p {
+    line-height: 1.7;
+}
+
+/* LỜI CHÚC CHUNG */
+.wish {
+    text-align: center;
+    padding: 70px 20px;
+    background: #0c4935;
+}
+
+.wish h2 {
+    color: gold;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.wish p {
+    line-height: 2;
+}
+
+footer {
+    background: #a6192e;
+    padding: 25px;
+    text-align: center;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    nav a {
+        margin: 6px;
+        font-size: 13px;
+    }
+
+    .banner h2 {
+        font-size: 30px;
+    }
+
+    .tree {
+        font-size: 180px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎄 MERRY CHRISTMAS 🎄</h1>
+    <p>Welcome to Christmas Wonderland</p>
+</header>
+
+<nav>
+    <a href="#home">Trang chủ</a>
+    <a href="#about">Giới thiệu</a>
+    <a href="#gift">Quà tặng</a>
+    <a href="#write">Viết lời chúc</a>
+</nav>
+
+<!-- BANNER -->
+<section class="banner" id="home">
+
+    <h2>✨ Christmas Magic ✨</h2>
+    <p>Mùa lễ hội của yêu thương và hạnh phúc</p>
+
+    <div class="tree-box">
+
+        <div class="star">⭐</div>
+        <div class="tree">🎄</div>
+
+        <span class="light" style="top:100px;left:85px;background:red;color:red;"></span>
+        <span class="light" style="top:130px;left:150px;background:yellow;color:yellow;"></span>
+        <span class="light" style="top:170px;left:75px;background:#00ffff;color:#00ffff;"></span>
+        <span class="light" style="top:190px;left:165px;background:pink;color:pink;"></span>
+        <span class="light" style="top:225px;left:105px;background:orange;color:orange;"></span>
+        <span class="light" style="top:145px;left:110px;background:white;color:white;"></span>
+
+    </div>
+
+    <p>Let the magic of Christmas begin!</p>
+
+    <a href="#about">
+        <button>Khám phá ngay ❄️</button>
+    </a>
+
+</section>
+
+<!-- GIỚI THIỆU -->
+<section class="container" id="about">
+
+    <h2>❄️ Christmas Wonderland ❄️</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🎅</div>
+            <h3>Santa Claus</h3>
+            <p>Ông già Noel mang đến những món quà và niềm vui trong đêm Giáng Sinh.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎄</div>
+            <h3>Christmas Tree</h3>
+            <p>Cây thông Noel tượng trưng cho sự sống, niềm hy vọng và mùa lễ hội.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⛄</div>
+            <h3>Snowman</h3>
+            <p>Người tuyết đáng yêu mang đến không khí mùa đông vui nhộn.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- HỘP QUÀ -->
+<section class="gift-section" id="gift">
+
+    <h2>🎁 A Special Christmas Gift 🎁</h2>
+
+    <p>Hãy nhấn vào hộp quà để khám phá điều bất ngờ nhé!</p>
+
+    <div class="gift" onclick="openGift()">🎁</div>
+
+    <div id="message">
+        <div class="letter">
+
+            <h2>💌 Merry Christmas!</h2>
+
+            <p>
+                Gửi bạn một món quà nhỏ! ❤️<br><br>
+                Chúc bạn có một mùa Giáng Sinh thật ấm áp,
+                luôn vui vẻ, hạnh phúc và bình an.<br><br>
+                Mong rằng mọi điều ước của bạn
+                sẽ trở thành hiện thực! ✨<br><br>
+                <b>With love, Merry Christmas! 🎄</b>
+            </p>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- GÓC VIẾT LỜI CHÚC -->
+<section class="write-wish" id="write">
+
+    <h2>💌 Send Your Christmas Wishes 💌</h2>
+
+    <p>Hãy để lại lời chúc Giáng Sinh của bạn nhé!</p>
+
+    <div class="wish-form">
+
+        <input type="text" id="name" placeholder="Nhập tên của bạn...">
+
+        <textarea id="wishText" placeholder="Viết lời chúc Giáng Sinh tại đây..."></textarea>
+
+        <button onclick="sendWish()">Gửi lời chúc ❤️</button>
+
+    </div>
+
+    <div id="wishList"></div>
+
+</section>
+
+<!-- LỜI CHÚC -->
+<section class="wish">
+
+    <h2>🌟 Merry Christmas & Happy New Year 🌟</h2>
+
+    <p>
+        Chúc mọi người có một mùa Giáng Sinh thật ấm áp.<br>
+        Mong rằng những điều tốt đẹp nhất sẽ đến với bạn.<br>
+        Hãy luôn giữ nụ cười và lan tỏa yêu thương!
+    </p>
+
+    <p style="font-size:40px; margin-top:20px;">
+        🎄 🎅 🎁 ❄️
+    </p>
+
+</section>
+
+<footer>
+    <p>© 2026 Christmas Wonderland | Made with ❤️</p>
+</footer>
+
+<script>
+
+// TẠO HIỆU ỨNG TUYẾT RƠI
+for (let i = 0; i < 50; i++) {
+
+    let snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (10 + Math.random() * 15) + "px";
+    snow.style.animationDuration = (4 + Math.random() * 7) + "s";
+    snow.style.animationDelay = Math.random() * 5 + "s";
+
+    document.body.appendChild(snow);
+}
+
+// MỞ HỘP QUÀ
+function openGift() {
+
+    let message = document.getElementById("message");
+
+    if (message.style.display === "block") {
+        message.style.display = "none";
+    } else {
+        message.style.display = "block";
+    }
+
+}
+
+// GỬI LỜI CHÚC
+function sendWish() {
+
+    let name = document.getElementById("name").value.trim();
+    let wish = document.getElementById("wishText").value.trim();
+
+    if (name === "" || wish === "") {
+        alert("Bạn hãy nhập tên và lời chúc nhé! 🎄");
+        return;
+    }
+
+    let card = document.createElement("div");
+    card.className = "wish-card";
+
+    let title = document.createElement("h3");
+    title.textContent = "🎄 Lời chúc từ " + name;
+
+    let content = document.createElement("p");
+    content.textContent = wish;
+
+    card.appendChild(title);
+    card.appendChild(content);
+
+    document.getElementById("wishList").prepend(card);
+
+    document.getElementById("name").value = "";
+    document.getElementById("wishText").value = "";
+
+    alert("Lời chúc của bạn đã được gửi! ❤️");
+
+}
+
+</script>
+
+</body>
+</html>
